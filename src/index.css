@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  This is the definitive fix.
+  Instead of using @apply, we use theme() to directly access the colors
+  from your tailwind.config.js file. This is the most robust method.
+*/
+@layer base {
+  body {
+    background-color: theme('colors.brand-dark');
+    color: theme('colors.gray.200');
+  }
+}

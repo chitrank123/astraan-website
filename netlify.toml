@@ -1,0 +1,19 @@
+# ========================================================================
+# FILE: netlify.toml (Place in the ROOT of your project)
+# ========================================================================
+# This file tells Netlify how to build and deploy your site correctly.
+
+[build]
+  # This is the command Netlify will run to build your site.
+  command = "npm run build"
+  
+  # This is the folder that contains the finished website.
+  publish = "dist"
+
+# This is the rule that fixes the "Login not working" issue.
+# It tells Netlify to redirect all page requests to the main index.html file,
+# allowing your React router to handle them.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
